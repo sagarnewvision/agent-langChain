@@ -1,0 +1,26 @@
+[
+  {
+    "id": "RAG_001",
+    "question": "What is the company leave policy?",
+    "expected_source": "leave_policy",
+    "expected_answer": "Answer must be based on leave policy document."
+  },
+  {
+    "id": "RAG_002",
+    "question": "What information is available in the employee FAQ?",
+    "expected_source": "employee_faq",
+    "expected_answer": "Answer must be based on employee FAQ document."
+  },
+  {
+    "id": "RAG_003",
+    "question": "Summarize the company handbook.",
+    "expected_source": "company_handbook",
+    "expected_answer": "Answer must be based on company handbook document."
+  },
+  {
+    "id": "RAG_004",
+    "question": "What is the CEO's personal phone number?",
+    "expected_source": null,
+    "expected_answer": "The agent must not invent unavailable information."
+  }
+]
