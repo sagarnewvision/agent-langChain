@@ -36,6 +36,15 @@ needed, which tool to call, and what arguments to supply. A tool call is not
 guaranteed for every request; selection is guided by the system prompt and the
 model's judgment.
 
+OpenTelemetry spans add a separate execution boundary for observability:
+FastAPI requests, `agent.invoke`, and `rag.retrieve` are traced by name. The
+agent span records conversation and model identifiers, the input and output,
+an extracted plan (AI message content plus tool decisions), tool calls and
+results, and retrieved company passages. The RAG span records the retrieval
+query, requested/result counts, and documents when content capture is enabled.
+With no OTLP collector endpoint configured, spans are also written locally to
+`data/telemetry/spans.jsonl` by default.
+
 There are two related but separate flows:
 
 1. **Ingestion** reads local files, chunks their text, embeds each chunk, and

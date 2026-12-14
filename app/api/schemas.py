@@ -10,8 +10,12 @@ class ChatResponse(BaseModel):
     session_id: str
     question: str
     answer: str
-    tool_calls: list[dict] = []
-    tool_results: list[dict] = []
+    tool_calls: list[dict] = Field(default_factory=list)
+    tool_results: list[dict] = Field(default_factory=list)
+    plan: list[dict] = Field(default_factory=list)
+    retrieved_context: list[dict] = Field(default_factory=list)
+    trace_id: str | None = None
+    span_id: str | None = None
 
 
 class IngestionResponse(BaseModel):

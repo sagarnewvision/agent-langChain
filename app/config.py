@@ -41,6 +41,14 @@ CHUNK_SIZE = int(os.getenv("CHUNK_SIZE", "1000"))
 CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "150"))
 RETRIEVAL_K = int(os.getenv("RETRIEVAL_K", "4"))
 RUN_LLM_TESTS = os.getenv("RUN_LLM_TESTS", "false").lower() == "true"
+OTEL_SERVICE_NAME = os.getenv("OTEL_SERVICE_NAME", "agent-evaluation")
+OTEL_EXPORTER_OTLP_ENDPOINT = os.getenv("OTEL_EXPORTER_OTLP_ENDPOINT")
+OTEL_EXPORTER_OTLP_INSECURE = (
+    os.getenv("OTEL_EXPORTER_OTLP_INSECURE", "true").lower() == "true"
+)
+OTEL_CAPTURE_CONTENT = (
+    os.getenv("OTEL_CAPTURE_CONTENT", "true").lower() in {"1", "true", "yes", "on"}
+)
 
 for directory in (
     RAW_DATA_DIR, PROCESSED_DATA_DIR, CHROMA_PERSIST_DIR,
